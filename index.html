@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Nosso Pequeno Mundo</title>
+</head>
+<body>
+
+  <!-- TELA INICIAL -->
+  <main id="start-screen" class="screen start-screen">
+    <div class="start-card">
+      <p class="eyebrow">UMA PEQUENA AVENTURA</p>
+      <h1>Nosso Pequeno Mundo</h1>
+
+      <p class="intro">
+        Há lembranças escondidas neste reino.
+        Explore com calma e encontre cada uma delas.
+      </p>
+
+      <button id="start-button" class="primary-button">
+        Começar a jornada
+      </button>
+
+      <p class="controls-hint">
+        A / D ou ← / → para andar · Espaço para pular · E para interagir
+      </p>
+    </div>
+  </main>
+
+  <!-- JOGO -->
+  <main id="game-screen" class="game-screen hidden">
+
+    <header class="hud">
+      <div>
+        <p class="eyebrow">VALE DOS ECOS</p>
+        <strong>
+          Fragmentos encontrados:
+          <span id="found-count">0</span>/<span id="total-count">3</span>
+        </strong>
+      </div>
+
+      <button id="journal-button" class="quiet-button">
+        Diário <span id="journal-count">0</span>
+      </button>
+    </header>
+
+    <section class="game-frame">
+      <canvas
+        id="game"
+        width="960"
+        height="540"
+        aria-label="Jogo de plataforma 2D"
+      ></canvas>
+
+      <div id="hint" class="hint">
+        Explore o vale...
+      </div>
+    </section>
+
+    <!-- CONTROLES PARA CELULAR -->
+    <nav class="mobile-controls">
+      <div class="direction-controls">
+        <button data-key="ArrowLeft">←</button>
+        <button data-key="ArrowRight">→</button>
+      </div>
+
+      <button id="mobile-jump">Pular</button>
+      <button id="mobile-interact">Interagir</button>
+    </nav>
+
+  </main>
+
+  <!-- CARTA -->
+  <section id="letter-modal" class="modal hidden">
+    <div class="letter-card">
+      <button id="close-letter" class="close-button">×</button>
+
+      <p class="eyebrow">UM FRAGMENTO DO NOSSO MUNDO</p>
+
+      <div id="letter-art" class="letter-art">✧</div>
+
+      <h2 id="letter-title">Uma lembrança</h2>
+
+      <p id="letter-text"></p>
+
+      <button id="letter-ok" class="primary-button">
+        Guardar lembrança
+      </button>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="ending-screen" class="screen ending-screen hidden">
+    <div class="start-card">
+      <p class="eyebrow">O VALE SE LEMBRA</p>
+
+      <h1>Você encontrou tudo.</h1>
+
+      <p class="intro">
+        Alguns tesouros não ficam escondidos em baús.
+        Eles vivem nas histórias que construímos juntos.
+      </p>
+
+      <button id="play-again" class="primary-button">
+        Explorar novamente
+      </button>
+    </div>
+  </section>
+
+  <script type="module" src="/src/main.js"></script>
+
+  <audio
+  id="background-music"
+  src="/audio/musica-fundo.mp3"
+  loop
+  preload="auto">
+</audio>
+</body>
+</html>
+
