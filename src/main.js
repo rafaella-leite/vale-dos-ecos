@@ -40,6 +40,7 @@ let gameRunning = false;
 let isPaused = false;
 let nearLetter = null;
 let nearDoor = null;
+let letterOpenedFromJournal = false;
 
 let coyoteTimer = 0;
 let jumpBufferTimer = 0;
@@ -460,6 +461,8 @@ function openLetter(letter, fromJournal = false) {
     letter.found = true;
   }
 
+  letterOpenedFromJournal = fromJournal;
+
   document.querySelector('#letter-title').textContent = letter.title;
   document.querySelector('#letter-text').textContent = letter.text;
   document.querySelector('#letter-art').textContent = letter.art;
@@ -471,6 +474,12 @@ function openLetter(letter, fromJournal = false) {
 
 function closeLetter() {
   modal.classList.add('hidden');
+
+  // Se a carta foi aberta pelo diário, não encerra a aventura.
+  if (letterOpenedFromJournal) {
+    letterOpenedFromJournal = false;
+    return;
+  }
 
   if (letters.every(letter => letter.found)) {
     gameRunning = false;
@@ -486,19 +495,60 @@ document.querySelector('#letter-ok')
   .addEventListener('click', closeLetter);
 
 // ========================================
-// DIÁRIO
+// DIÁRIO DE LEMBRANÇAS
 // ========================================
 
-document.querySelector('#journal-button')
-  .addEventListener('click', () => {
-    const foundLetters = letters.filter(letter => letter.found);
+const journalModal = document.querySelector('#journal-modal');
+const journalLetters = document.querySelector('#journal-letters');
+const closeJournal = document.querySelector('#close-journal');
 
-    if (foundLetters.length > 0) {
-      openLetter(foundLetters[0], true);
-    } else {
-      hint.textContent = 'Seu diário ainda está vazio.';
-    }
-  });
+function openJournal() {
+  const foundLetters = letters.filter(letter => letter.found);
+
+  journalLetters.innerHTML = '';
+
+  if (foundLetters.length === 0) {
+    journalLetters.innerHTML = `
+      <p class="journal-empty">
+        Seu diário ainda está vazio. Explore os ambientes
+        para encontrar novas lembranças.
+      </p>
+    `;
+  } else {
+    foundLetters.forEach(letter => {
+      const button = document.createElement('button');
+
+      button.className = 'journal-letter';
+      button.innerHTML = `
+        <span class="journal-letter-art">${letter.art}</span>
+        <span class="journal-letter-title">${letter.title}</span>
+        <span class="journal-letter-arrow">›</span>
+      `;
+
+      button.addEventListener('click', () => {
+        journalModal.classList.add('hidden');
+        openLetter(letter, true);
+      });
+
+      journalLetters.appendChild(button);
+    });
+  }
+
+  journalModal.classList.remove('hidden');
+}
+
+document.querySelector('#journal-button')
+  .addEventListener('click', openJournal);
+
+closeJournal.addEventListener('click', () => {
+  journalModal.classList.add('hidden');
+});
+
+journalModal.addEventListener('click', event => {
+  if (event.target === journalModal) {
+    journalModal.classList.add('hidden');
+  }
+});
 
 // ========================================
 // TECLADO
