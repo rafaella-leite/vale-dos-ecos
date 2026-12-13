@@ -1469,12 +1469,16 @@ if (backgroundMusic) {
 function playBackgroundMusic() {
   if (!backgroundMusic) return;
 
+  backgroundMusic.volume = 0.25;
+
+  if (!backgroundMusic.paused) return;
+
   backgroundMusic.play()
     .then(() => {
-      console.log('Música iniciada!');
+      console.log('Música reproduzindo:', backgroundMusic.currentSrc);
     })
     .catch(error => {
-      console.error('Não foi possível reproduzir a música:', error);
+      console.error('Erro ao iniciar música:', error);
     });
 }
 
@@ -1483,6 +1487,9 @@ function pauseBackgroundMusic() {
 
   backgroundMusic.pause();
 }
+startScreen.addEventListener('click', () => {
+  playBackgroundMusic();
+});
 
 
 // ========================================
