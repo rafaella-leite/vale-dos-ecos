@@ -5,30 +5,106 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111827">
-  <title>Nosso Pequeno Mundo</title>
+  <title>Oi você</title>
 </head>
 <body>
 
   <!-- TELA INICIAL -->
-  <main id="start-screen" class="screen start-screen">
-    <div class="start-card">
-      <p class="eyebrow">UMA PEQUENA AVENTURA</p>
-      <h1>Nosso Pequeno Mundo</h1>
+  
+<section id="start-screen" class="start-screen">
+  <div class="menu-background">
+    <div class="menu-glow"></div>
+    <div class="menu-particles"></div>
+  </div>
 
-      <p class="intro">
-        Há lembranças escondidas neste reino.
-        Explore com calma e encontre cada uma delas.
-      </p>
+  <div class="menu-content">
 
-      <button id="start-button" class="primary-button">
-        Começar a jornada
+    <div class="title-ornament">
+  <svg viewBox="0 0 600 70" aria-hidden="true">
+    <path d="M20 35 C90 35 90 8 150 20 C190 30 200 48 250 35 C275 28 280 12 300 12 C320 12 325 28 350 35 C400 48 410 30 450 20 C510 8 510 35 580 35"
+      fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M20 35 Q55 5 85 35 Q55 65 20 35 M580 35 Q545 5 515 35 Q545 65 580 35"
+      fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M270 35 Q285 5 300 20 Q315 5 330 35 Q315 65 300 50 Q285 65 270 35"
+      fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="300" cy="35" r="4" fill="currentColor"/>
+  </svg>
+</div>
+
+<h1>Oi você</h1>
+
+<div class="title-decoration">
+  <svg viewBox="0 0 600 90" aria-hidden="true">
+    <path d="M30 10 Q90 10 130 35 Q190 70 250 35 Q275 20 300 20 Q325 20 350 35 Q410 70 470 35 Q510 10 570 10"
+      fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M270 35 L300 5 L330 35 L300 65 Z"
+      fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M300 65 Q285 75 300 85 Q315 75 300 65"
+      fill="none" stroke="currentColor" stroke-width="2"/>
+  </svg>
+</div>
+
+    <nav class="main-menu">
+
+      <button id="start-button" class="menu-option">
+        <span class="menu-arrow">❧</span>
+        Novo jogo
+        <span class="menu-arrow">❧</span>
       </button>
 
-      <p class="controls-hint">
-        A / D ou ← / → para andar · Espaço para pular · E para interagir
+      <button id="how-to-button" class="menu-option">
+        <span class="menu-arrow">❧</span>
+        Como jogar
+        <span class="menu-arrow">❧</span>
+      </button>
+
+      <button id="exit-button" class="menu-option">
+        <span class="menu-arrow">❧</span>
+        Sair
+        <span class="menu-arrow">❧</span>
+      </button>
+
+    </nav>
+
+  </div>
+
+  <div id="how-to-modal" class="how-to-modal hidden">
+    <div class="how-to-content">
+      <button id="close-how-to" class="how-to-close">×</button>
+
+      <div class="how-to-ornament">✧ ❧ ✧</div>
+      <h2>Como jogar</h2>
+
+      <p>Explore os diferentes ambientes do Vale dos Ecos e descubra as lembranças escondidas pelo caminho.</p>
+
+      <div class="control-item">
+        <span>← →</span>
+        <p>Movimentar o personagem</p>
+      </div>
+
+      <div class="control-item">
+        <span>ESPAÇO</span>
+        <p>Pular</p>
+      </div>
+
+      <div class="control-item">
+        <span>E</span>
+        <p>Interagir com portas e lembranças</p>
+      </div>
+
+      <div class="instruction">
+        <kbd>ESC</kbd>
+          <p>Pausar o jogo ou voltar ao menu inicial</p>
+      </div>
+
+      <p class="how-to-footer">
+        Existem dez lembranças esperando por você.
       </p>
     </div>
-  </main>
+  </div>
+
+</section>
+
 
   <!-- JOGO -->
   <main id="game-screen" class="game-screen hidden">
@@ -54,6 +130,36 @@
         height="540"
         aria-label="Jogo de plataforma 2D"
       ></canvas>
+
+      <!-- MENU DE PAUSA -->
+<div id="pause-menu" class="pause-menu hidden">
+
+  <div class="menu-content pause-content">
+
+    <h1 class="menu-title">Jogo Pausado</h1>
+
+
+    <nav class="menu-options">
+      <button id="resume-button" class="menu-option">
+        Continuar
+      </button>
+
+      <button id="return-to-menu-button" class="menu-option">
+        Menu inicial
+      </button>
+    </nav>
+
+    <div class="menu-decoration">
+      <svg viewBox="0 0 220 24" aria-hidden="true">
+        <path d="M0 12 H75 Q110 -5 145 12 H220"
+          fill="none" stroke="currentColor" stroke-width="1"/>
+        <path d="M105 12 L110 5 L115 12 L110 19 Z"
+          fill="none" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+
+  </div>
+</div>
 
       <div id="hint" class="hint">
         Explore o vale...
@@ -110,14 +216,16 @@
     </div>
   </section>
 
+  <audio
+    id="background-music"
+    src="public/audio/musica-fundo.mp3"
+    loop
+    preload="auto">
+  </audio>
+
   <script type="module" src="/src/main.js"></script>
 
-  <audio
-  id="background-music"
-  src="/audio/musica-fundo.mp3"
-  loop
-  preload="auto">
-</audio>
-</body>
+
+  </body>
 </html>
 

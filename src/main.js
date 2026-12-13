@@ -37,6 +37,7 @@ const keys = {};
 let cameraX = 0;
 let lastTime = 0;
 let gameRunning = false;
+let isPaused = false;
 let nearLetter = null;
 let nearDoor = null;
 
@@ -346,7 +347,6 @@ function getDoors() {
 // ========================================
 
 function startGame() {
-  playBackgroundMusic();
   startScreen.classList.add('hidden');
   endingScreen.classList.add('hidden');
   gameScreen.classList.remove('hidden');
@@ -388,6 +388,57 @@ function resetGame() {
 
 document.querySelector('#play-again')
   .addEventListener('click', resetGame);
+
+
+// ========================================
+// PAUSAR E RETOMAR
+// ========================================
+
+const pauseMenu = document.querySelector('#pause-menu');
+const resumeButton = document.querySelector('#resume-button');
+const returnToMenuButton = document.querySelector('#return-to-menu-button');
+
+function pauseGame() {
+  if (!gameRunning || isPaused || !modal.classList.contains('hidden')) {
+    return;
+  }
+
+  isPaused = true;
+  pauseMenu.classList.remove('hidden');
+
+  // Evita que teclas pressionadas continuem ativas.
+  Object.keys(keys).forEach(key => {
+    keys[key] = false;
+  });
+}
+
+function resumeGame() {
+  if (!isPaused) return;
+
+  isPaused = false;
+  pauseMenu.classList.add('hidden');
+
+  // Reinicia a referência de tempo para evitar saltos.
+  lastTime = 0;
+}
+
+function returnToMainMenu() {
+  isPaused = false;
+  gameRunning = false;
+
+  pauseMenu.classList.add('hidden');
+  gameScreen.classList.add('hidden');
+  startScreen.classList.remove('hidden');
+
+  Object.keys(keys).forEach(key => {
+    keys[key] = false;
+  });
+
+  lastTime = 0;
+}
+
+resumeButton.addEventListener('click', resumeGame);
+returnToMenuButton.addEventListener('click', returnToMainMenu);
 
 // ========================================
 // CONTADORES
@@ -476,9 +527,19 @@ function handleKeyDown(event) {
     jump();
   }
 
-  if (key === 'escape' && !modal.classList.contains('hidden')) {
+  if (key === 'escape') {
+  if (!modal.classList.contains('hidden')) {
     closeLetter();
+    return;
   }
+
+  if (isPaused) {
+    resumeGame();
+    return;
+  }
+
+  pauseGame();
+}
 }
 
 function handleKeyUp(event) {
@@ -648,7 +709,7 @@ function loop(timestamp) {
 // ========================================
 
 function update(dt) {
-  if (!modal.classList.contains('hidden')) return;
+  if (isPaused || !modal.classList.contains('hidden')) return;
 
   if (transitionTarget !== null || transitionAlpha > 0) {
     updateTransition(dt);
@@ -1391,14 +1452,76 @@ updateCounters();
 
 const backgroundMusic = document.querySelector('#background-music');
 
-backgroundMusic.volume = 0.25;
+if (backgroundMusic) {
+  backgroundMusic.volume = 0.25;
+
+  backgroundMusic.addEventListener('error', () => {
+    console.error('Erro ao carregar a música:', backgroundMusic.error);
+  });
+
+  backgroundMusic.addEventListener('canplay', () => {
+    console.log('Música carregada e pronta para tocar!');
+  });
+} else {
+  console.error('Elemento de áudio não encontrado no HTML.');
+}
 
 function playBackgroundMusic() {
-  backgroundMusic.play().catch(error => {
-    console.log('Não foi possível iniciar a música:', error);
-  });
+  if (!backgroundMusic) return;
+
+  backgroundMusic.play()
+    .then(() => {
+      console.log('Música iniciada!');
+    })
+    .catch(error => {
+      console.error('Não foi possível reproduzir a música:', error);
+    });
 }
 
 function pauseBackgroundMusic() {
+  if (!backgroundMusic) return;
+
   backgroundMusic.pause();
 }
+
+
+// ========================================
+// MENU INICIAL
+// ========================================
+
+const howToButton = document.querySelector('#how-to-button');
+const howToModal = document.querySelector('#how-to-modal');
+const closeHowTo = document.querySelector('#close-how-to');
+
+const exitButton = document.querySelector('#exit-button');
+const exitMessage = document.querySelector('#exit-message');
+const returnMenu = document.querySelector('#return-menu');
+
+howToButton.addEventListener('click', () => {
+  howToModal.classList.remove('hidden');
+});
+
+closeHowTo.addEventListener('click', () => {
+  howToModal.classList.add('hidden');
+});
+
+exitButton.addEventListener('click', () => {
+  exitMessage.classList.remove('hidden');
+});
+
+returnMenu.addEventListener('click', () => {
+  exitMessage.classList.add('hidden');
+});
+
+howToModal.addEventListener('click', event => {
+  if (event.target === howToModal) {
+    howToModal.classList.add('hidden');
+  }
+});
+
+// Inicia a música no primeiro clique em qualquer opção do menu
+document.addEventListener('click', function startMusicOnce() {
+  playBackgroundMusic();
+
+  document.removeEventListener('click', startMusicOnce);
+});

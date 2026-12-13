@@ -267,3 +267,689 @@ canvas {
     font-size: .68rem;
   }
 }
+
+
+/* ========================================
+   MENU INICIAL
+======================================== */
+
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 75%, #244c83 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 25%, #142b55 0%, transparent 65%),
+    #050914;
+  color: #f5f3f5;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.start-screen.hidden {
+  display: none;
+}
+
+.menu-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.menu-glow {
+  position: absolute;
+  width: 70%;
+  height: 100%;
+  left: 15%;
+  top: 10%;
+  background: radial-gradient(
+    ellipse,
+    rgba(87, 143, 217, 0.28),
+    transparent 70%
+  );
+  filter: blur(35px);
+}
+
+.menu-particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(circle, #80caff 0 2px, transparent 3px),
+    radial-gradient(circle, #a8d9ff 0 1.5px, transparent 3px),
+    radial-gradient(circle, #4e9ce3 0 2px, transparent 4px);
+  background-size:
+    230px 190px,
+    310px 270px,
+    170px 230px;
+  background-position:
+    20px 30px,
+    100px 90px,
+    70px 150px;
+  animation: particles-float 18s linear infinite;
+}
+
+@keyframes particles-float {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-190px);
+  }
+}
+
+.menu-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+}
+
+/* ========================================
+   TÍTULO
+======================================== */
+
+.game-title {
+  text-align: center;
+  margin-bottom: 90px;
+  animation: title-appear 1.4s ease both;
+}
+
+.game-title h1 {
+  margin: 0;
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(58px, 9vw, 112px);
+  font-weight: 400;
+  letter-spacing: 5px;
+  text-shadow:
+    0 0 8px rgba(255,255,255,0.9),
+    0 0 25px rgba(173,211,255,0.8),
+    0 0 55px rgba(93,151,226,0.6);
+}
+
+.title-ornament,
+.title-decoration {
+  color: #f2f0f3;
+  font-size: clamp(24px, 4vw, 42px);
+  letter-spacing: 8px;
+  text-shadow: 0 0 15px #fff;
+}
+
+.title-ornament {
+  margin-bottom: 5px;
+}
+
+.title-decoration {
+  margin-top: 0;
+}
+
+@keyframes title-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   OPÇÕES DO MENU
+======================================== */
+
+.main-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-option {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.9);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 2.2vw, 29px);
+  font-variant: small-caps;
+  letter-spacing: 1px;
+  padding: 7px 20px;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.menu-option:hover,
+.menu-option.selected {
+  color: #fff;
+  text-shadow:
+    0 0 8px #fff,
+    0 0 20px #9ecaff;
+  transform: scale(1.06);
+}
+
+.menu-arrow {
+  display: none;
+  padding: 0 12px;
+  color: #fff;
+}
+
+.menu-option:hover .menu-arrow,
+.menu-option.selected .menu-arrow {
+  display: inline-block;
+}
+
+.menu-version {
+  position: absolute;
+  bottom: 35px;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: rgba(220,235,255,0.65);
+}
+
+/* ========================================
+   COMO JOGAR
+======================================== */
+
+.how-to-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 16, 0.82);
+  backdrop-filter: blur(9px);
+}
+
+.how-to-modal.hidden {
+  display: none;
+}
+
+.how-to-content {
+  position: relative;
+  width: min(460px, 100%);
+  padding: 40px 35px;
+  text-align: center;
+  background: linear-gradient(145deg, #172d4d, #0a1327);
+  border: 1px solid rgba(169,205,255,0.4);
+  box-shadow: 0 0 45px rgba(76,137,214,0.2);
+}
+
+.how-to-ornament {
+  color: #d8eaff;
+  font-size: 28px;
+}
+
+.how-to-content h2 {
+  margin: 10px 0 20px;
+  font-size: 34px;
+  font-weight: 400;
+  color: white;
+}
+
+.how-to-content > p {
+  color: #d1dced;
+  line-height: 1.7;
+}
+
+.how-to-close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 16px 0;
+  text-align: left;
+}
+
+.control-item span {
+  min-width: 85px;
+  padding: 9px;
+  text-align: center;
+  color: white;
+  border: 1px solid rgba(185,215,255,0.45);
+  background: rgba(255,255,255,0.06);
+}
+
+.control-item p {
+  margin: 0;
+  color: #d1dced;
+}
+
+.how-to-footer {
+  margin-top: 25px;
+  font-style: italic;
+  color: #b6d3f7 !important;
+}
+
+/* ========================================
+   SAIR
+======================================== */
+
+.exit-message {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: rgba(3,8,20,0.96);
+  text-align: center;
+  padding: 20px;
+}
+
+.exit-message.hidden {
+  display: none;
+}
+
+.exit-message p {
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.exit-message button {
+  padding: 10px 25px;
+  color: white;
+  border: 1px solid rgba(190,220,255,0.5);
+  background: transparent;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 600px) {
+  .game-title {
+    margin-bottom: 65px;
+  }
+
+  .game-title h1 {
+    letter-spacing: 2px;
+  }
+
+  .menu-option {
+    font-size: 22px;
+  }
+
+  .how-to-content {
+    padding: 35px 20px;
+  }
+}
+
+.title-ornament svg,
+.title-decoration svg {
+  width: min(520px, 75vw);
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 7px rgba(255,255,255,.85));
+}
+
+.title-ornament {
+  margin-bottom: 8px;
+}
+
+.title-decoration {
+  margin-top: 8px;
+}
+
+.menu-option {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 2.2vw, 29px);
+  font-variant: small-caps;
+  letter-spacing: 1px;
+  padding: 7px 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.menu-option:hover,
+.menu-option:focus-visible {
+  color: #fff;
+  text-shadow:
+    0 0 8px #fff,
+    0 0 20px #9ecaff;
+  transform: scale(1.05);
+  outline: none;
+}
+
+.menu-arrow {
+  display: none;
+  padding: 0 12px;
+  color: #fff;
+}
+
+.menu-option:hover .menu-arrow,
+.menu-option:focus-visible .menu-arrow {
+  display: inline-block;
+}
+/* ========================================
+   MENU DE PAUSA
+======================================== */
+
+.pause-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(3, 8, 18, 0.78);
+  backdrop-filter: blur(7px);
+}
+
+.pause-menu.hidden {
+  display: none;
+}
+
+.pause-panel {
+  width: min(90%, 420px);
+  padding: 40px 30px;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    #18283b,
+    #0b1424
+  );
+  border: 1px solid rgba(173, 196, 220, 0.35);
+  box-shadow: 0 0 45px rgba(100, 150, 200, 0.12);
+}
+
+.pause-panel h2 {
+  margin: 0 0 12px;
+  color: #e8e8e4;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: normal;
+}
+
+.pause-panel p {
+  margin-bottom: 30px;
+  color: #aab8c8;
+  font-size: 14px;
+}
+
+.pause-panel .menu-option {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+#game-screen {
+  position: relative;
+}
+
+/* ========================================
+   MENU DE PAUSA
+   IDENTIDADE VISUAL DO MENU INICIAL
+======================================== */
+
+.pause-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(35, 55, 78, 0.55) 0%,
+      rgba(8, 15, 29, 0.92) 70%
+    );
+
+  backdrop-filter: blur(5px);
+}
+
+.pause-menu.hidden {
+  display: none;
+}
+
+.pause-content {
+  width: min(90%, 520px);
+  text-align: center;
+  animation: pauseAppear 0.5s ease;
+}
+
+.pause-content .menu-title {
+  margin-bottom: 18px;
+}
+
+.pause-content .menu-subtitle {
+  margin-bottom: 35px;
+  color: #aebdce;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.pause-content .menu-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pause-content .menu-option {
+  width: 100%;
+  max-width: 280px;
+}
+
+.pause-content .menu-decoration {
+  width: 180px;
+  margin: 35px auto 0;
+  color: #a9bfd2;
+  opacity: 0.65;
+}
+
+.pause-content .menu-decoration svg {
+  display: block;
+  width: 100%;
+}
+
+@keyframes pauseAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   MODAL COMO JOGAR
+   IDENTIDADE VISUAL DO MENU INICIAL
+======================================== */
+
+#how-to-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(31, 53, 81, 0.65),
+      rgba(5, 12, 25, 0.96)
+    );
+
+  backdrop-filter: blur(7px);
+}
+
+#how-to-modal.hidden {
+  display: none;
+}
+
+#how-to-modal > div {
+  position: relative;
+  width: min(100%, 580px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 55px 45px 45px;
+
+  color: #e8edf5;
+  text-align: center;
+
+  background: linear-gradient(
+    145deg,
+    #172b48,
+    #0d1b32 75%,
+    #101d33
+  );
+
+  border: 1px solid rgba(166, 190, 220, 0.48);
+
+  box-shadow:
+    0 0 35px rgba(0, 0, 0, 0.35),
+    inset 0 0 35px rgba(117, 157, 205, 0.04);
+}
+
+/* Ornamento superior */
+#how-to-modal > div::before {
+  content: "✧ ❧ ✧";
+  display: block;
+  margin-bottom: 22px;
+
+  color: #c4d5eb;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  letter-spacing: 8px;
+}
+
+/* Título */
+#how-to-modal h2 {
+  margin: 0 0 28px;
+
+  color: #f3f2ee;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 5vw, 43px);
+  font-weight: normal;
+  letter-spacing: -1px;
+}
+
+/* Textos */
+#how-to-modal p {
+  color: #c5d1e0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Instruções */
+#how-to-modal .instruction,
+#how-to-modal .control-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 18px 0;
+  text-align: left;
+}
+
+/* Teclas */
+#how-to-modal kbd,
+#how-to-modal .key {
+  display: inline-flex;
+  min-width: 105px;
+  min-height: 48px;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 14px;
+
+  color: #f0f1f3;
+  background: rgba(140, 165, 195, 0.08);
+  border: 1px solid rgba(174, 197, 225, 0.55);
+
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+/* Botão de fechar */
+#close-how-to {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+
+  padding: 0;
+  color: #e8edf5;
+  background: transparent;
+  border: none;
+
+  font-size: 30px;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+#close-how-to:hover {
+  color: #a9c7e8;
+  transform: rotate(90deg);
+}
+
+/* Último texto */
+#how-to-modal .instruction-note {
+  margin-top: 32px;
+  color: #b6c9e1;
+  font-style: italic;
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  #how-to-modal {
+    padding: 14px;
+  }
+
+  #how-to-modal > div {
+    padding: 55px 22px 30px;
+  }
+
+  #how-to-modal .instruction,
+  #how-to-modal .control-row {
+    gap: 12px;
+  }
+
+  #how-to-modal p {
+    font-size: 15px;
+  }
+}
