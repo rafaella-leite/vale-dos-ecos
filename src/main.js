@@ -27,7 +27,7 @@ const GRAVITY = 1800;
 const MOVE_SPEED = 270;
 const ACCELERATION = 1800;
 const FRICTION = 2200;
-const JUMP_SPEED = 650;
+const JUMP_SPEED = 750;
 
 const COYOTE_TIME = 0.12;
 const JUMP_BUFFER_TIME = 0.14;
@@ -52,11 +52,11 @@ let transitionTarget = null;
 let transitionDirection = 0;
 
 const ROOM_NAMES = [
-  'Clareira Esquecida',
-  'Grutas de Cristal',
-  'Jardim Suspenso',
-  'Mar de Névoa',
-  'Santuário das Estrelas'
+  'Encruzilhada Esquecida',
+  'Cidade das Lágrimas',
+  'Caminho Verde',
+  'Cânion da Névoa',
+  'Ninho Profundo'
 ];
 
 // ========================================
@@ -83,7 +83,13 @@ const rooms = [
       { x: 260, y: 345, w: 130, h: 18 },
       { x: 610, y: 300, w: 130, h: 18 },
       { x: 960, y: 350, w: 140, h: 18 },
-      { x: 1320, y: 285, w: 130, h: 18 }
+      { x: 1320, y: 285, w: 130, h: 18 },
+
+      { x: 320, y: 350, w: 115, h: 16 },
+      { x: 455, y: 285, w: 110, h: 16 },
+      { x: 590, y: 220, w: 110, h: 16 },
+      { x: 730, y: 155, w: 140, h: 16 },
+      { x: 900, y: 215, w: 100, h: 16 }
     ]
   },
 
@@ -106,7 +112,13 @@ const rooms = [
       { x: 520, y: 285, w: 130, h: 18 },
       { x: 850, y: 345, w: 140, h: 18 },
       { x: 1200, y: 280, w: 130, h: 18 },
-      { x: 1510, y: 345, w: 140, h: 18 }
+      { x: 1510, y: 345, w: 140, h: 18 },
+
+      { x: 250, y: 350, w: 110, h: 16 },
+      { x: 390, y: 285, w: 110, h: 16 },
+      { x: 530, y: 220, w: 110, h: 16 },
+      { x: 680, y: 155, w: 140, h: 16 },
+      { x: 850, y: 220, w: 100, h: 16 }
     ]
   },
 
@@ -129,7 +141,13 @@ const rooms = [
       { x: 550, y: 275, w: 130, h: 18 },
       { x: 880, y: 340, w: 140, h: 18 },
       { x: 1240, y: 275, w: 130, h: 18 },
-      { x: 1530, y: 340, w: 140, h: 18 }
+      { x: 1530, y: 340, w: 140, h: 18 },
+
+      { x: 300, y: 330, w: 110, h: 16 },
+      { x: 440, y: 265, w: 110, h: 16 },
+      { x: 580, y: 200, w: 110, h: 16 },
+      { x: 730, y: 135, w: 140, h: 16 },
+      { x: 900, y: 200, w: 100, h: 16 }
     ]
   },
 
@@ -152,7 +170,13 @@ const rooms = [
       { x: 500, y: 290, w: 130, h: 18 },
       { x: 840, y: 340, w: 140, h: 18 },
       { x: 1190, y: 280, w: 130, h: 18 },
-      { x: 1500, y: 340, w: 140, h: 18 }
+      { x: 1500, y: 340, w: 140, h: 18 },
+
+      { x: 250, y: 345, w: 110, h: 16 },
+      { x: 390, y: 280, w: 110, h: 16 },
+      { x: 530, y: 215, w: 110, h: 16 },
+      { x: 680, y: 150, w: 140, h: 16 },
+      { x: 850, y: 215, w: 100, h: 16 }
     ]
   },
 
@@ -175,7 +199,13 @@ const rooms = [
       { x: 530, y: 275, w: 130, h: 18 },
       { x: 860, y: 335, w: 140, h: 18 },
       { x: 1220, y: 270, w: 130, h: 18 },
-      { x: 1530, y: 335, w: 140, h: 18 }
+      { x: 1530, y: 335, w: 140, h: 18 },
+
+      { x: 280, y: 340, w: 110, h: 16 },
+      { x: 420, y: 275, w: 110, h: 16 },
+      { x: 560, y: 210, w: 110, h: 16 },
+      { x: 710, y: 145, w: 140, h: 16 },
+      { x: 880, y: 210, w: 100, h: 16 }
     ]
   }
 ];
@@ -204,111 +234,60 @@ const letters = [
   {
     id: 1,
     room: 0,
-    x: 330,
-    y: 300,
+    x: 800,
+    y: 120,
     title: 'Onde tudo começou',
-    text: 'Aqui ficará a primeira lembrança de vocês. Podemos colocar uma fotografia, uma data especial e um pequeno texto escrito com carinho.',
-    art: '✧',
+    text: '28 de Maio, dia da melhor escolha que eu já fiz na vida. Onde tudo começou, você não sabe mas fiquei muito tempo olhando sua foto antes de responder sua mensagem, eu sabia com certeza que estava começando algo novo, eu tive certeza que você não era qualquer um e que com você seria diferente do que eu já tinha experienciado na vida, eu não tava errada... Você se provou mesmo único... Eu não canso de agradecer a sorte que eu tenho pelo universo estar me permitindo viver nessa vida com você, é lindo te observar viver e é magico viver com você.',
+    art: '♡',
     requires: null,
     found: false
   },
+
   {
     id: 2,
-    room: 0,
-    x: 950,
-    y: 310,
-    title: 'Pequenos detalhes',
-    text: 'São os pequenos momentos que acabam se tornando as lembranças mais bonitas. Um sorriso, uma conversa ou simplesmente estar perto.',
-    art: '❖',
+    room: 1,
+    x: 750,
+    y: 120,
+    title: '13 de Junho',
+    text: 'O dia que nos vimos pela primeira vez... e eu fiquei muito tempo para acreditar que você fosse real. Olhar pra você foi um sentimento único, mas ser vista por você é inexplicável. Engraçado reviver esse momento hoje, depois de tanta coisa, tanta intimidade criada, tantas lembranças e momentos que vivemos um com o outro... O comecinho de tudo. Lembro de pensar em o quão bonito você tava naquele dia e em todos os dias que se seguiram.',
+    art: '✧',
     requires: null,
     found: false
   },
+
   {
     id: 3,
-    room: 1,
-    x: 550,
-    y: 235,
-    title: 'Um dia inesquecível',
-    text: 'Existem dias que merecem ficar guardados para sempre. Este é um deles.',
-    art: '✦',
-    requires: null,
-    found: false
-  },
-  {
-    id: 4,
-    room: 1,
-    x: 1280,
-    y: 320,
-    title: 'Segredo violeta',
-    text: 'Alguns segredos só aparecem para quem tem paciência para explorar. Assim como algumas das melhores partes da nossa história.',
-    art: '✧',
-    requires: 2,
-    found: false
-  },
-  {
-    id: 5,
     room: 2,
-    x: 570,
-    y: 230,
-    title: 'Meu lugar favorito',
-    text: 'Meu lugar favorito não precisa estar em nenhum mapa. Ele está onde posso dividir a vida com você.',
+    x: 800,
+    y: 100,
+    title: 'Algumas primeiras vezes',
+    text: 'Lembra do nosso primeiro fim de semana juntos? Às vezes, quando volto àquele momento, o que mais me lemnro é eu olhando para você, tentando guardar cada detalhezinho e convencer minha cabeça de que estava mesmo acontecendo. Eu olhava para você e pensava em como era possível estar vivendo algo tão bom, tão leve e tão especial. A gente fez tudo aquilo de que gosta: conversou, se olhou, se sentiu, se ouviu e simplesmente aproveitou a companhia um do outro. Não precisava de muita coisa, porque estar ali já fazia tudo ser especial. E antes mesmo de ir embora, eu já estava contando as horas pra te ver de novo. Já sentia saudade enquanto ainda estava aqui com você. Percebi o quanto estava gostando de tudo aquilo e o quanto queria viver mais. Tal qual uma droga forte me viciei rapidinho, na sua presença, no seu jeito, nas nossas conversas e nessa sensação tão boa de ter você do meu lado.',
     art: '❀',
     requires: null,
     found: false
   },
+
   {
-    id: 6,
-    room: 2,
-    x: 1300,
-    y: 320,
-    title: 'Jardim de lembranças',
-    text: 'Tudo que construímos juntos continua crescendo, mesmo nos dias mais comuns.',
-    art: '✿',
-    requires: 3,
-    found: false
-  },
-  {
-    id: 7,
+    id: 4,
     room: 3,
-    x: 550,
-    y: 235,
-    title: 'Entre a névoa',
-    text: 'Nem sempre sabemos exatamente para onde estamos indo. Mas gosto de descobrir o caminho ao seu lado.',
+    x: 750,
+    y: 115,
+    title: 'Um sentimento mágico',
+    text: 'Dali em diante foi mágica pura o tempo todo. Quero que você saiba que eu sou muito grata todos os dias por você, por nós dois, por poder estar viva hoje e vivendo a vida com você, por ser tão bem vista e cuidada por você, por sentir tanto e tanto com você. Deus abençoe o ser humano que dirigiu o caminhão que levou o concreto pra construir o hospital que você nasceu, minha maior benção nessa vida, meu bem mais precioso, Meu Bem.',
     art: '☾',
     requires: null,
     found: false
   },
+
   {
-    id: 8,
-    room: 3,
-    x: 1280,
-    y: 320,
-    title: 'O que nos guia',
-    text: 'Mesmo quando tudo parece distante, existem coisas que continuam nos guiando. Você é uma delas.',
-    art: '✧',
-    requires: 5,
-    found: false
-  },
-  {
-    id: 9,
+    id: 5,
     room: 4,
-    x: 550,
-    y: 230,
-    title: 'Nosso universo',
-    text: 'De todos os universos possíveis, gosto daquele em que nossas histórias se encontram.',
+    x: 780,
+    y: 110,
+    title: 'Sempre nós',
+    text: 'De todos os universos possíveis, gosto daquele em que nossas histórias se encontram. Preciso que saiba disso. Que ninguém no mundo é capaz de fazer o que você me faz sentir, eu te admiro muito, sou sua maior fã sempre. Te acho incrível como amigo, como profissional, como filho, como parceiro, como ser humano. É lindo presenciar sua existência, eu tenho muita muita sorte. Li você em vários livros e nunca pensei ser possível te encontrar na vida, dentre bilhões de pessoas a vida me deu a minha pessoa... Em 7 meses senti o que sei que não é todo mundo que tem o provilégio de sentir, é raro e é lindo demais. Quero unicamente que você sabia, não quero uma resposta, mas PRECISO que você saiba que eu amo você do jeitinho que você é e eu amo a vida com você. Obrigada por tudo e por tanto meu bem, eu sou eternamente grata por você e pela sua existência.',
     art: '✦',
     requires: null,
-    found: false
-  },
-  {
-    id: 10,
-    room: 4,
-    x: 1300,
-    y: 320,
-    title: 'Sempre nós',
-    text: 'Se esta aventura me ensinou alguma coisa, é que as melhores descobertas não são lugares ou tesouros. São pessoas. E eu escolheria encontrar você em todos os caminhos.',
-    art: '♡',
-    requires: 9,
     found: false
   }
 ];
@@ -468,12 +447,14 @@ function openLetter(letter, fromJournal = false) {
   document.querySelector('#letter-art').textContent = letter.art;
 
   modal.classList.remove('hidden');
+  hint.style.display = 'none';
 
   updateCounters();
 }
 
 function closeLetter() {
   modal.classList.add('hidden');
+  hint.style.display = 'block';
 
   // Se a carta foi aberta pelo diário, não encerra a aventura.
   if (letterOpenedFromJournal) {
@@ -955,12 +936,18 @@ function update(dt) {
     }
   }
 
-  if (nearLetter) {
-    hint.textContent = 'Pressione E para descobrir a lembrança';
-  } else if (nearDoor) {
-    hint.textContent = `Pressione E para ${nearDoor.label.toLowerCase()}`;
+  if (isPaused) {
+    hint.style.display = 'none';
   } else {
-    hint.textContent = rooms[currentRoom].name + ' | Explore o ambiente';
+    hint.style.display = 'block';
+
+    if (nearLetter) {
+      hint.textContent = 'Pressione E para descobrir a lembrança';
+    } else if (nearDoor) {
+      hint.textContent = `Pressione E para ${nearDoor.label.toLowerCase()}`;
+    } else {
+      hint.textContent = rooms[currentRoom].name + ' | Explore o ambiente';
+    }
   }
 }
 
@@ -1566,9 +1553,11 @@ exitButton.addEventListener('click', () => {
   exitMessage.classList.remove('hidden');
 });
 
-returnMenu.addEventListener('click', () => {
-  exitMessage.classList.add('hidden');
-});
+if (returnMenu) {
+  returnMenu.addEventListener('click', () => {
+    exitMessage.classList.add('hidden');
+  });
+}
 
 howToModal.addEventListener('click', event => {
   if (event.target === howToModal) {

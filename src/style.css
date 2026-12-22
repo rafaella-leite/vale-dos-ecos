@@ -147,17 +147,45 @@ canvas {
   aspect-ratio: 16 / 9;
 }
 
-.hint {
+#hint {
   position: absolute;
+  top: 28px;
   left: 50%;
-  bottom: 16px;
   transform: translateX(-50%);
-  color: #dbe6e7;
-  background: rgba(12, 20, 31, .78);
-  padding: 7px 14px;
-  font-size: .8rem;
-  pointer-events: none;
-  white-space: nowrap;
+  z-index: 20;
+
+  padding: 12px 22px;
+  min-width: 280px;
+
+  background: rgba(9, 19, 35, 0.96);
+  border: 1px solid rgba(160, 190, 225, 0.75);
+  border-radius: 8px;
+
+  color: #f4f6fa;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-align: center;
+
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+
+  box-shadow:
+    0 0 14px rgba(110, 160, 220, 0.3),
+    0 5px 18px rgba(0, 0, 0, 0.5);
+
+  transition: opacity 0.2s ease, box-shadow 0.3s ease;
+  animation: hintGlow 2s ease-in-out infinite;
+}
+
+@keyframes hintGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(110, 160, 220, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(110, 160, 220, 0.5);
+  }
 }
 
 /* CELULAR */
@@ -199,10 +227,17 @@ canvas {
 
 .letter-card {
   position: relative;
-  width: min(480px, 100%);
-  padding: 42px 36px 34px;
+  width: min(760px, 95vw);
+  max-width: 760px;
+  max-height: 85vh;
+  overflow-y: auto;
+
+  padding: 45px 65px 40px;
+
+  box-sizing: border-box;
   text-align: center;
   color: #263142;
+
   background: #e8e4d9;
   box-shadow: 0 25px 90px rgba(0, 0, 0, .4);
 }
@@ -1082,5 +1117,13 @@ canvas {
 
   .journal-panel h2 {
     font-size: 29px;
+  }
+}
+
+@media (max-width: 600px) {
+  .letter-card {
+    width: 95vw;
+    padding: 40px 22px 30px;
+    max-height: 85vh;
   }
 }
